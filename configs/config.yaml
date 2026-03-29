@@ -1,0 +1,112 @@
+app:
+  name: "MultimodalHealthAI"
+  version: "1.0.0"
+  environment: "development"
+
+nlp:
+  models:
+    - name: "bert-base-uncased"
+      task: "depression_detection"
+      max_length: 512
+      batch_size: 16
+      learning_rate: 2.0e-5
+      epochs: 10
+    - name: "dmis-lab/biobert-v1.1"
+      task: "clinical_classification"
+      max_length: 512
+      batch_size: 8
+      learning_rate: 1.0e-5
+      epochs: 8
+    - name: "roberta-base"
+      task: "anxiety_detection"
+      max_length: 512
+      batch_size: 16
+      learning_rate: 2.0e-5
+      epochs: 10
+  labels:
+    depression: ["no_depression", "mild", "moderate", "severe"]
+    suicide_risk: ["no_risk", "low", "medium", "high"]
+    anxiety: ["no_anxiety", "mild", "moderate", "severe"]
+    ptsd: ["no_ptsd", "ptsd"]
+
+computer_vision:
+  models:
+    - name: "resnet50"
+      task: "tumor_detection"
+      image_size: [224, 224]
+      batch_size: 32
+      learning_rate: 1.0e-4
+      epochs: 50
+    - name: "efficientnet_b4"
+      task: "lesion_segmentation"
+      image_size: [380, 380]
+      batch_size: 16
+      learning_rate: 5.0e-5
+      epochs: 30
+    - name: "vit_base_patch16_224"
+      task: "anomaly_detection"
+      image_size: [224, 224]
+      batch_size: 16
+      learning_rate: 1.0e-4
+      epochs: 30
+  augmentation:
+    random_flip: true
+    random_rotation: 15
+    color_jitter: true
+    normalize: true
+
+predictive:
+  models:
+    - name: "xgboost"
+      task: "sepsis_prediction"
+      n_estimators: 500
+      max_depth: 6
+      learning_rate: 0.05
+    - name: "lightgbm"
+      task: "readmission_prediction"
+      n_estimators: 300
+      num_leaves: 31
+      learning_rate: 0.1
+    - name: "random_forest"
+      task: "mortality_risk"
+      n_estimators: 200
+      max_depth: 10
+    - name: "neural_network"
+      task: "disease_progression"
+      hidden_dims: [256, 128, 64]
+      dropout: 0.3
+      learning_rate: 1.0e-3
+      epochs: 100
+  features:
+    vitals: ["heart_rate", "blood_pressure_sys", "blood_pressure_dia", "temperature", "spo2", "respiratory_rate"]
+    labs: ["wbc", "rbc", "hemoglobin", "hematocrit", "platelets", "glucose", "creatinine", "bun", "sodium", "potassium"]
+    demographics: ["age", "gender", "bmi", "comorbidities"]
+
+multimodal:
+  fusion:
+    method: "attention"
+    hidden_dim: 256
+    num_heads: 8
+    dropout: 0.1
+    nlp_weight: 0.35
+    cv_weight: 0.35
+    predictive_weight: 0.30
+  risk_thresholds:
+    low: 0.30
+    medium: 0.60
+    high: 0.80
+
+mlflow:
+  tracking_uri: "http://localhost:5000"
+  experiment_name: "multimodal_health_ai"
+  artifact_location: "./experiments/artifacts"
+
+database:
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+
+api:
+  rate_limit: 100
+  timeout: 30
+  max_retries: 3

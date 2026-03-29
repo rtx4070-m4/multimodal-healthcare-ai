@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.Python
+venv/
+env/
+.venv/
+
+# Environment
+.env
+*.env
+
+# Models (large files)
+models/cache/
+models/nlp/*.pt
+models/cv/*.pt
+models/predictive/*.pkl
+models/multimodal/*.pt
+!models/.gitkeep
+
+# Data
+data/uploads/
+data/raw/
+data/processed/
+!data/sample/
+!data/.gitkeep
+
+# Experiments
+experiments/artifacts/
+experiments/mlruns/
+!experiments/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+
+# Node
+node_modules/
+frontend/build/
+frontend/.env
+
+# MLflow
+mlruns/
+
+# DVC
+.dvc/cache/
+.dvc/tmp/

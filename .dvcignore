@@ -1,0 +1,6 @@
+# .dvcignore
+models/cache/
+data/uploads/
+__pycache__/
+*.pyc
+.env
